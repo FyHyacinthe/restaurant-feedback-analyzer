@@ -1,0 +1,8 @@
+
+# Frontend / Python
+node_modules/
+dist/
+.env
+.env.local
+__pycache__/
+.venv/
