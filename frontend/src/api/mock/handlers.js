@@ -7,6 +7,29 @@ import { analyze } from './analyzer.js';
 
 const STARTED_AT = Date.now();
 
+const norm = (s) =>
+  String(s ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+const byDate = (a, b) => a.created_at.localeCompare(b.created_at);
+const nullsLast = (get, dir) => (a, b) => {
+  const x = get(a);
+  const y = get(b);
+  if (x == null && y == null) return 0;
+  if (x == null) return 1;
+  if (y == null) return -1;
+  return dir * (x - y);
+};
+const SORTS = {
+  date_desc: (a, b) => byDate(b, a),
+  date_asc: byDate,
+  note_desc: nullsLast((r) => r.rating, -1),
+  note_asc: nullsLast((r) => r.rating, 1),
+  confiance_asc: (a, b) => a.confidence - b.confidence,
+};
+
 async function simulate(name, fn) {
   const fixed = getOption('mock_delay', null);
   const ms = fixed !== null && !Number.isNaN(Number(fixed)) ? Number(fixed) : 250 + Math.random() * 350;
@@ -44,13 +67,21 @@ export function predict({ text, rating }) {
   });
 }
 
-export function getReviews({ page = 1, limit = 10, sentiment, aspect } = {}) {
+// Paramètres : page, limit, sentiment, aspect, aspect_sentiment, q, sort
+export function getReviews({ page = 1, limit = 10, sentiment, aspect, aspect_sentiment, q, sort } = {}) {
   return simulate('reviews', () => {
     const p = Math.max(1, parseInt(page, 10) || 1);
     const l = Math.min(50, Math.max(1, parseInt(limit, 10) || 10));
-    let items = reviews;
+    let items = [...reviews];
     if (sentiment) items = items.filter((r) => r.sentiment === sentiment);
-    if (aspect) items = items.filter((r) => r.aspects.some((a) => a.aspect === aspect));
+    if (aspect) {
+      items = items.filter((r) =>
+        r.aspects.some((a) => a.aspect === aspect && (!aspect_sentiment || a.sentiment === aspect_sentiment)),
+      );
+    }
+    const needle = norm(q).trim();
+    if (needle) items = items.filter((r) => norm(r.text).includes(needle));
+    items.sort(SORTS[sort] ?? SORTS.date_desc);
     return { items: items.slice((p - 1) * l, p * l), total: items.length, page: p };
   });
 }

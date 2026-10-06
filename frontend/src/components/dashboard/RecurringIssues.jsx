@@ -19,7 +19,7 @@ export default function RecurringIssues({ issues }) {
                 <span className="flex min-w-0 items-baseline gap-2">
                   <span className="w-4 shrink-0 text-sm tabular-nums text-muted">{i + 1}</span>
                   <Link
-                    to={`/avis?sentiment=negatif&aspect=${it.aspect}`}
+                    to={`/avis?aspect=${it.aspect}&aspect_sentiment=negatif`}
                     className="truncate rounded font-medium hover:text-primary hover:underline"
                   >
                     {aspectLabel(it.aspect)}
