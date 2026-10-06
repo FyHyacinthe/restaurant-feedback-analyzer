@@ -56,7 +56,7 @@ export function getReviews({ page = 1, limit = 10, sentiment, aspect } = {}) {
 }
 
 export function getStats() {
-  return simulate('stats', () => computeStats(reviews));
+  return simulate('stats', () => computeStats(getOption('mock_empty', 'off') === 'on' ? [] : reviews));
 }
 
 export function getDrift() {
