@@ -98,7 +98,7 @@ export function getHealth() {
   return simulate('health', () => {
     const since = Date.now() - 24 * 3600 * 1000;
     return {
-      status: 'ok',
+      status: getOption('mock_health', 'ok'),
       model_version: 'v1.0.0',
       uptime_s: 3 * 86400 + Math.floor((Date.now() - STARTED_AT) / 1000),
       latency_ms_p50: 42,
