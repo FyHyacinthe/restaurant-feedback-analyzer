@@ -47,7 +47,7 @@ export default function Catalogue() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 md:px-8">
+    <div>
       <p className="eyebrow">Page temporaire</p>
       <h1 className="mt-1 text-3xl font-bold">Catalogue des composants</h1>
       <p className="mt-2 max-w-prose text-muted">
@@ -166,6 +166,6 @@ export default function Catalogue() {
           <ErrorState onRetry={() => {}} />
         </Section>
       </div>
-    </main>
+    </div>
   );
 }
