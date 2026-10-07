@@ -4,6 +4,7 @@ import Button from '../ui/Button';
 import Select from '../ui/Select';
 import SegmentedControl from '../ui/SegmentedControl';
 import { ASPECT_LABELS, aspectLabel } from '../../lib/sentiment';
+import { SORT_OPTIONS } from '../../lib/reviewOptions';
 
 const SENTIMENT_OPTIONS = [
   { value: '', label: 'Tous' },
@@ -23,13 +24,6 @@ const ASPECT_SENTIMENT_OPTIONS = [
   { value: 'negatif', label: 'Négatif' },
 ];
 
-export const SORT_OPTIONS = [
-  { value: 'date_desc', label: 'Plus récents' },
-  { value: 'date_asc', label: 'Plus anciens' },
-  { value: 'note_desc', label: 'Note la plus haute' },
-  { value: 'note_asc', label: 'Note la plus basse' },
-  { value: 'confiance_asc', label: 'Moins fiables d’abord' },
-];
 
 export default function ReviewFilters({
   qInput,
@@ -62,7 +56,7 @@ export default function ReviewFilters({
               value={qInput}
               onChange={(e) => onQ(e.target.value)}
               placeholder="Un mot : attente, dessert…"
-              className="h-11 w-full rounded border border-line bg-surface pl-9 pr-3 text-base text-ink transition-colors placeholder:text-muted/70 hover:border-primary/40 focus:border-primary"
+              className="h-11 w-full rounded border border-line bg-surface pl-9 pr-3 text-base text-ink transition-colors placeholder:text-muted hover:border-primary/40 focus:border-primary"
             />
           </div>
         </div>

@@ -14,7 +14,7 @@ export default function ReviewText({ text }) {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="mt-1 rounded text-sm font-medium text-primary hover:underline"
+          className="mt-0.5 rounded py-1 text-sm font-medium text-primary hover:underline"
         >
           {open ? 'Voir moins' : 'Voir plus'}
         </button>

@@ -77,7 +77,7 @@ export default function Explanation({ text, sentiment, topWords }) {
         )}
       </p>
 
-      <h4 className="eyebrow mt-5">Mots les plus influents</h4>
+      <h3 className="eyebrow mt-5">Mots les plus influents</h3>
       <ul className="mt-3 space-y-2">
         {topWords.map((w) => {
           const supports = w.weight > 0;

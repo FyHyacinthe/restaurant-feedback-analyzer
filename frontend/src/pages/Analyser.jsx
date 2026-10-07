@@ -118,7 +118,7 @@ export default function Analyser() {
           <ExamplePicker onPick={pickExample} />
         </div>
 
-        <div aria-live="polite" className="min-w-0">
+        <div className="min-w-0">
           {status === 'idle' && (
             <EmptyState
               className="hidden lg:flex"

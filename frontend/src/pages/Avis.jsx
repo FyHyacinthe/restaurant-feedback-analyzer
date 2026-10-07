@@ -5,7 +5,7 @@ import PageHeader from '../components/layout/PageHeader';
 import Button from '../components/ui/Button';
 import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
-import ReviewFilters, { SORT_OPTIONS } from '../components/avis/ReviewFilters';
+import ReviewFilters from '../components/avis/ReviewFilters';
 import ReviewTable from '../components/avis/ReviewTable';
 import ReviewCards from '../components/avis/ReviewCards';
 import Pagination from '../components/avis/Pagination';
@@ -14,6 +14,7 @@ import useFetch from '../hooks/useFetch';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { getReviews } from '../api/client';
 import { ASPECT_LABELS, SENTIMENTS } from '../lib/sentiment';
+import { SORT_OPTIONS } from '../lib/reviewOptions';
 import { fmtInt } from '../lib/format';
 import { cn } from '../lib/cn';
 
@@ -55,6 +56,12 @@ export default function Avis() {
 
   // Recherche : saisie locale, puis mise à jour de l'URL après 300 ms
   const [qInput, setQInput] = useState(q);
+  const [syncedQ, setSyncedQ] = useState(q);
+  if (q !== syncedQ) {
+    // L'URL a changé de l'extérieur (menu, lien) : on réaligne le champ
+    setSyncedQ(q);
+    if (qInput.trim() !== q) setQInput(q);
+  }
   useEffect(() => {
     const t = setTimeout(() => {
       if (qInput.trim() !== q) update({ q: qInput.trim() });
@@ -62,9 +69,6 @@ export default function Avis() {
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [qInput]);
-  useEffect(() => {
-    setQInput((cur) => (cur.trim() === q ? cur : q));
-  }, [q]);
 
   const fetchReviews = useCallback(
     ({ signal }) =>

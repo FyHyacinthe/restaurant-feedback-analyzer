@@ -3,7 +3,7 @@ import { AlertCircle } from 'lucide-react';
 import { cn } from '../../lib/cn';
 
 const control =
-  'w-full rounded border bg-surface px-3 text-base text-ink placeholder:text-muted/70 ' +
+  'w-full rounded border bg-surface px-3 text-base text-ink placeholder:text-muted ' +
   'transition-colors hover:border-primary/40 focus:border-primary disabled:opacity-50';
 
 function Message({ id, hint, error }) {

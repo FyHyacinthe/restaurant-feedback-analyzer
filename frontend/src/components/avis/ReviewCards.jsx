@@ -20,10 +20,12 @@ export default function ReviewCards({ items }) {
           <div className="mt-3">
             <AspectList aspects={r.aspects} />
           </div>
-          <p className="mt-auto flex gap-4 border-t border-line pt-3 text-sm tabular-nums text-muted">
-            <span className="mt-3">{r.rating ? `Note ${r.rating}/5` : 'Pas de note'}</span>
-            <span className="mt-3">Confiance {Math.round(r.confidence * 100)}&nbsp;%</span>
-          </p>
+          <div className="mt-auto pt-4">
+            <p className="flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-3 text-sm tabular-nums text-muted">
+              <span>{r.rating ? `Note ${r.rating}/5` : 'Pas de note'}</span>
+              <span>Confiance {Math.round(r.confidence * 100)}&nbsp;%</span>
+            </p>
+          </div>
         </li>
       ))}
     </ul>
