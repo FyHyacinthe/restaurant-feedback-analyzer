@@ -1,0 +1,11 @@
+# API
+fastapi
+uvicorn
+httpx
+pytest
+# Code ML réutilisé par l'API (mêmes versions que celles qui ont créé les modèles : voir ml/requirements.txt)
+scikit-learn
+scipy
+joblib
+numpy
+pandas
