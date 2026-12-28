@@ -1,0 +1,19 @@
+# Lancer l'API :  docker compose up --build
+# Puis ouvrir    http://localhost:8000/docs
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: restaurant-api
+    ports:
+      - "8000:8000"
+    environment:
+      # adresses autorisées à appeler l'API depuis un navigateur (frontend de M6)
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+    volumes:
+      - api_logs:/app/backend/logs      # journal des prédictions (pour le suivi du data drift)
+    restart: unless-stopped
+
+volumes:
+  api_logs:

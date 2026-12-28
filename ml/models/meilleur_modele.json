@@ -1,0 +1,8 @@
+{
+  "modele": "regression_logistique",
+  "params": {
+    "C": 3.0
+  },
+  "cv_f1_macro": 0.62,
+  "val_f1_macro": 0.615
+}

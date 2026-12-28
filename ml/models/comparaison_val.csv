@@ -1,0 +1,5 @@
+modele,cv_f1_macro,cv_ecart_type,val_exactitude,val_f1_macro,secondes
+naive_bayes,0.618,0.014,0.713,0.571,0.3
+svm_lineaire,0.615,0.021,0.715,0.59,0.5
+regression_logistique,0.613,0.029,0.705,0.602,1.5
+random_forest,0.56,0.021,0.66,0.537,17.5

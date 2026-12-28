@@ -1,0 +1,6 @@
+aspect,n_test,precision,rappel,f1
+nourriture,230,0.798,0.874,0.834
+service,101,0.823,0.782,0.802
+prix,70,0.864,0.729,0.791
+ambiance,88,0.691,0.761,0.724
+général,209,0.672,0.852,0.751
