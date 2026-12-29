@@ -1,0 +1,11 @@
+{
+  "modele": "regression_logistique",
+  "params": {
+    "C": 3.0
+  },
+  "test_exactitude": 0.6391,
+  "test_f1_macro": 0.6357,
+  "hasard": 0.3835,
+  "n_train_final": 752,
+  "n_test": 133
+}

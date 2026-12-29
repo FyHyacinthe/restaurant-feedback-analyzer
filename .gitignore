@@ -1,8 +1,34 @@
+# Environnements Python
+venv/
+.venv/
+env/
 
-# Frontend / Python
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Frontend
 node_modules/
 dist/
+
+# Secrets (ne jamais envoyer sur GitHub)
 .env
 .env.local
-__pycache__/
-.venv/
+
+# Données (gérées par DVC, pas par Git)
+ml/data/raw/
+ml/data/processed/
+
+# Les modèles entraînés (ml/models/, ~140 Ko) SONT versionnés : le CI et Docker en ont besoin.
+# Si le groupe passe à DVC pour les modèles, ajouter ici : ml/models/*.pkl ml/models/*.joblib
+
+# Journaux de l'API
+backend/logs/
+*.jsonl
+
+# Éditeur et système
+.vscode/
+.DS_Store
+Thumbs.db
