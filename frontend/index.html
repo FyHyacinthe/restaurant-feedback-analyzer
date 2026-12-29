@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analyseur d'avis – Restaurant Feedback Analyzer</title>
+  <meta name="description" content="Analysez les avis de vos clients : sentiment, sujets abordés et mots qui ont pesé dans le résultat.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b2a6e'/%3E%3Cpath d='M9 17h14M9 11h9M9 23h6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="bar">
+    <a class="marque" href="#/avis" aria-label="Analyseur d'avis, accueil">
+      <svg class="marque-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="currentColor"/>
+        <circle cx="16" cy="14.5" r="7" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="16" cy="14.5" r="2.4" fill="#fff"/>
+        <path d="M9.5 24.5l4.2-3.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="marque-nom">Analyseur d'avis</span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#/avis" data-route="avis">Un avis</a>
+      <a href="#/fichier" data-route="fichier">Un fichier</a>
+      <a href="#/suivi" data-route="suivi">Suivi du modèle</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===================== Un avis ===================== -->
+    <section class="page" data-page="avis" hidden>
+      <div class="avis-grille">
+        <div class="saisie">
+          <h1 tabindex="-1">Que pensent vos clients ?</h1>
+          <p class="intro">Collez un avis. L'outil en donne le sentiment, les sujets abordés et les mots qui ont fait pencher le résultat.</p>
+
+          <form id="form-avis" novalidate>
+            <label for="texte">Avis du client</label>
+            <textarea id="texte" rows="8" maxlength="2000" placeholder="Ex. : Le service était rapide et les plats délicieux."></textarea>
+            <div class="saisie-pied">
+              <span id="compteur" class="discret">0 / 2000</span>
+              <span class="actions">
+                <button type="button" class="btn secondaire" id="effacer">Effacer</button>
+                <button type="submit" class="btn primaire" id="analyser">Analyser l'avis</button>
+              </span>
+            </div>
+          </form>
+
+          <div class="exemples">
+            <span class="discret">Essayer avec un exemple</span>
+            <div class="puces" id="exemples"></div>
+          </div>
+        </div>
+
+        <div class="lecture" id="lecture" aria-live="polite" aria-busy="false"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Un fichier ===================== -->
+    <section class="page" data-page="fichier" hidden>
+      <h1 tabindex="-1">Analyser plusieurs avis</h1>
+      <p class="intro large">Déposez un fichier CSV ou texte, ou collez un avis par ligne. Vous obtenez la répartition des sentiments et les sujets qui reviennent.</p>
+
+      <form id="form-fichier" class="depot" novalidate>
+        <div class="depot-col">
+          <label for="fichier" class="zone-depot" id="zone-depot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0l-4 4m4-4l4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="zone-titre" id="nom-fichier">Choisir un fichier</span>
+            <span class="discret">CSV (colonne « texte » ou « avis ») ou texte, 500 avis au plus</span>
+          </label>
+          <input type="file" id="fichier" accept=".csv,.txt,text/csv,text/plain" class="visuellement-cache">
+        </div>
+        <div class="depot-col">
+          <label for="lignes">Ou collez un avis par ligne</label>
+          <textarea id="lignes" rows="5" placeholder="Très bon accueil, on reviendra !&#10;Trop cher pour ce que c'est.&#10;Nous avons pris le menu du jour."></textarea>
+        </div>
+        <div class="depot-actions">
+          <button type="submit" class="btn primaire" id="lancer">Analyser les avis</button>
+          <button type="button" class="btn secondaire" id="exemple-fichier">Charger un exemple</button>
+        </div>
+      </form>
+
+      <div id="progression" class="progression" hidden>
+        <div class="progression-piste"><div class="progression-barre" id="progression-barre"></div></div>
+        <span id="progression-texte" class="discret"></span>
+      </div>
+      <div id="erreur-fichier" class="message erreur" role="alert" hidden></div>
+
+      <div id="resultats" hidden>
+        <div class="filtres" role="group" aria-label="Filtres">
+          <label>Sentiment
+            <select id="f-sentiment">
+              <option value="">Tous</option><option value="positif">Positif</option>
+              <option value="négatif">Négatif</option><option value="neutre">Neutre</option>
+            </select>
+          </label>
+          <label>Sujet
+            <select id="f-aspect">
+              <option value="">Tous</option><option value="nourriture">Nourriture</option>
+              <option value="service">Service</option><option value="prix">Prix</option>
+              <option value="ambiance">Ambiance</option><option value="général">Général</option>
+            </select>
+          </label>
+          <label class="case"><input type="checkbox" id="f-incertains"> Seulement les avis à relire</label>
+          <button type="button" class="btn secondaire petit" id="exporter">Exporter en CSV</button>
+        </div>
+
+        <div id="synthese"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Suivi du modèle ===================== -->
+    <section class="page" data-page="suivi" hidden>
+      <div class="titre-ligne">
+        <h1 tabindex="-1">Suivi du modèle</h1>
+        <button type="button" class="btn secondaire petit" id="actualiser">Actualiser</button>
+      </div>
+      <p class="intro large">Le modèle apprend sur des avis passés. Cette page vérifie que les avis d'aujourd'hui leur ressemblent encore.</p>
+      <div id="suivi" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <span>Projet de groupe, Master 1 Intelligence Artificielle, ENI Madagascar.</span>
+    <a href="docs">Documentation de l'API</a>
+  </footer>
+
+  <div id="infobulle" class="infobulle" role="tooltip" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

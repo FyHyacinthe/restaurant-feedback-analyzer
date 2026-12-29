@@ -1,0 +1,14 @@
+{
+  "source": "jeu de test (data/processed/test.csv)",
+  "n": 150,
+  "repartition": {
+    "positif": 0.2733,
+    "négatif": 0.3933,
+    "neutre": 0.3333
+  },
+  "longueur_moyenne": 8.367,
+  "longueur_ecart_type": 3.345,
+  "taux_inconnus": 0.3281,
+  "part_incertains": 0.26,
+  "seuil_incertain": 0.5
+}
